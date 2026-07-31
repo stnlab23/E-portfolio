@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellence Imóveis | Consultoria de Luxo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#c5a059',
+                        accent: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações de Performance (Nativas) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efeito Pulse CSS Puro */
+        @keyframes pulse-soft {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+        .animate-pulse-gold { animation: pulse-soft 2s infinite; }
+
+        /* Glassmorphism Header */
+        .header-glass {
+            background: rgba(15, 23, 42, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+        .header-glass.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 0.5rem 0;
+        }
+
+        /* Gallery Styles */
+        .gallery-main-img {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .thumb-active {
+            border: 2px solid #c5a059;
+            opacity: 1 !important;
+        }
+
+        /* Modal Scroll Lock */
+        body.modal-open { overflow: hidden; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0f172a; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 font-sans">
+
+    <!-- HEADER -->
+    <header id="navbar" class="fixed w-full z-50 px-6 py-5 header-glass">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold text-white tracking-tighter">
+                EXCELLENCE<span class="text-secondary">.</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest text-white/90">
+                <a href="#home" class="hover:text-secondary transition-colors">Início</a>
+                <a href="#sobre" class="hover:text-secondary transition-colors">Sobre</a>
+                <a href="#imoveis" class="hover:text-secondary transition-colors">Imóveis</a>
+                <a href="#contato" class="hover:text-secondary transition-colors">Contato</a>
+            </nav>
+
+            <a href="https://wa.me/5511999999999" class="hidden md:block bg-secondary text-white px-6 py-2.5 rounded-full text-xs font-bold animate-pulse-gold">
+                ATENDIMENTO VIP
+            </a>
+
+            <button class="md:hidden text-white text-2xl" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="fixed inset-0 bg-primary z-[60] flex flex-col items-center justify-center space-y-8 text-2xl text-white transition-transform duration-500 translate-x-full">
+        <button class="absolute top-8 right-8 text-3xl" onclick="toggleMenu()">&times;</button>
+        <a href="#home" onclick="toggleMenu()">Início</a>
+        <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+        <a href="#imoveis" onclick="toggleMenu()">Imóveis</a>
+        <a href="#contato" onclick="toggleMenu()">Contato</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1600607687940-4e524cb35a5a?auto=format&fit=crop&w=1920&q=80" alt="Luxury Real Estate" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/70 via-primary/40 to-primary/80"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-7xl font-display font-bold text-white leading-tight mb-6 reveal">
+                A arte de viver bem em <br> <span class="text-secondary italic font-light">endereços exclusivos.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 font-light reveal" style="transition-delay: 0.2s">
+                Curadoria especializada em imóveis de alto padrão para quem não aceita nada menos que o extraordinário.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center reveal" style="transition-delay: 0.4s">
+                <a href="#imoveis" class="bg-secondary text-white px-10 py-4 rounded-full font-bold hover:scale-105 transition-transform">
+                    VER PORTFÓLIO
+                </a>
+                <a href="#contato" class="border border-white/30 backdrop-blur-md text-white px-10 py-4 rounded-full font-bold hover:bg-white hover:text-primary transition-all">
+                    CONSULTORIA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE O CORRETOR -->
+    <section id="sobre" class="py-24 bg-light overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=75" alt="Corretor Profissional" class="rounded-2xl shadow-2xl relative z-10">
+                    <div class="absolute -bottom-6 -right-6 bg-primary p-8 rounded-xl shadow-xl z-20">
+                        <p class="text-secondary font-bold text-xs uppercase tracking-widest">CRECI</p>
+                        <p class="text-white font-bold text-2xl">123.456-F</p>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="transition-delay: 0.2s">
+                    <h2 class="text-4xl font-display font-bold text-primary mb-6">Sua jornada para o imóvel ideal começa aqui.</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8 text-lg">
+                        Com mais de 10 anos de experiência no mercado de luxo, meu compromisso é oferecer uma experiência personalizada, pautada na discrição, segurança jurídica e na busca incansável pela perfeição.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-4xl font-bold text-secondary mb-1">150+</h3>
+                            <p class="text-gray-500 uppercase text-xs font-bold tracking-widest">Imóveis Entregues</p>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-bold text-secondary mb-1">12</h3>
+                            <p class="text-gray-500 uppercase text-xs font-bold tracking-widest">Anos de Mercado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VITRINE DE IMÓVEIS -->
+    <section id="imoveis" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-display font-bold text-primary mb-4">Seleção de Exclusividades</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+
+            <div id="property-grid" class="grid md:grid-cols-3 gap-8">
+                <!-- Injetado via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="py-20 bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12">
+            <div class="text-center reveal">
+                <i class="fa-solid fa-gem text-secondary text-4xl mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Curadoria Premium</h3>
+                <p class="text-gray-400">Apenas imóveis que atendem aos mais rigorosos critérios de qualidade e localização.</p>
+            </div>
+            <div class="text-center reveal" style="transition-delay: 0.2s">
+                <i class="fa-solid fa-shield-check text-secondary text-4xl mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Sigilo Absoluto</h3>
+                <p class="text-gray-400">Tratamento confidencial para clientes que prezam pela máxima privacidade.</p>
+            </div>
+            <div class="text-center reveal" style="transition-delay: 0.4s">
+                <i class="fa-solid fa-handshake text-secondary text-4xl mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Pós-Venda Ativo</h3>
+                <p class="text-gray-400">Suporte completo mesmo após a entrega das chaves para sua total tranquilidade.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-24 bg-light">
+        <div class="max-w-4xl mx-auto px-6 bg-white p-12 rounded-3xl shadow-xl reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-display font-bold text-primary">Agende uma Consultoria</h2>
+                <p class="text-gray-500 mt-2">Atendimento personalizado com hora marcada.</p>
+            </div>
+            <form class="grid md:grid-cols-2 gap-6">
+                <input type="text" placeholder="Nome Completo" class="bg-light border-none p-4 rounded-xl outline-none focus:ring-2 focus:ring-secondary transition-all">
+                <input type="email" placeholder="E-mail" class="bg-light border-none p-4 rounded-xl outline-none focus:ring-2 focus:ring-secondary transition-all">
+                <textarea placeholder="Como posso ajudar você hoje?" class="md:col-span-2 bg-light border-none p-4 rounded-xl outline-none focus:ring-2 focus:ring-secondary transition-all h-32"></textarea>
+                <button class="md:col-span-2 bg-primary text-white font-bold py-4 rounded-xl hover:bg-secondary transition-all uppercase tracking-widest">Enviar Solicitação</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <a href="#" class="text-2xl font-display font-bold tracking-tighter">
+                    EXCELLENCE<span class="text-secondary">.</span>
+                </a>
+                <p class="text-gray-500 text-sm mt-2">© 2024 Excellence Imóveis. CRECI 123.456-F</p>
+            </div>
+            <div class="flex space-x-6 text-xl">
+                <a href="#" class="hover:text-secondary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-secondary transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-secondary transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALHES -->
+    <div id="propertyModal" class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-primary/95 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="absolute inset-0 overflow-y-auto">
+            <div class="min-h-screen flex items-center justify-center p-4 md:p-8">
+                <div class="bg-white w-full max-w-6xl rounded-3xl overflow-hidden relative shadow-2xl flex flex-col md:flex-row">
+                    
+                    <!-- Botão Fechar -->
+                    <button onclick="closeModal()" class="absolute top-4 right-4 z-[110] bg-white/20 hover:bg-white/40 text-white md:text-primary w-10 h-10 rounded-full flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+
+                    <!-- Lado Esquerdo: Galeria -->
+                    <div class="md:w-3/5 bg-black relative group">
+                        <div class="relative h-[300px] md:h-[500px] overflow-hidden">
+                            <img id="modalMainImage" src="" class="w-full h-full object-cover gallery-main-img" alt="Foto Principal">
+                            
+                            <!-- Setas de Navegação -->
+                            <button onclick="prevPhoto()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button onclick="nextPhoto()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/30 hover:bg-black/60 text-white w-10 h-10 rounded-full flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                            <!-- Contador -->
+                            <div id="photoCounter" class="absolute bottom-4 left-4 bg-black/50 text-white text-xs px-3 py-1 rounded-full">
+                                1 / 6
+                            </div>
+                        </div>
+                        
+                        <!-- Miniaturas -->
+                        <div id="thumbContainer" class="flex p-2 gap-2 overflow-x-auto bg-gray-100">
+                            <!-- Injetado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Lado Direito: Informações -->
+                    <div class="md:w-2/5 p-8 md:p-10 flex flex-col h-[500px] md:h-auto overflow-y-auto">
+                        <div id="modalContent">
+                            <!-- Injetado via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5511999999999" class="fixed bottom-6 right-6 z-40 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl animate-pulse-whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ESTRUTURA DE DADOS DOS IMÓVEIS
+        const properties = [
+            {
+                id: 1,
+                title: "Residência Aurora",
+                location: "Jardins, São Paulo",
+                price: "R$ 14.500.000",
+                area: "650m²",
+                rooms: "5 Suítes",
+                baths: "7 Banheiros",
+                garage: "6 Vagas",
+                status: "Exclusivo",
+                description: "Uma obra-prima da arquitetura moderna, com pé-direito duplo e integração total com a natureza. Acabamentos em mármore italiano e automação completa.",
+                features: ["Piscina Aquecida", "Adega Gourmet", "Elevador", "Home Cinema", "Energia Solar"],
+                images: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600566753190-17f0bb2a6cbe?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=70"
+                ]
+            },
+            {
+                id: 2,
+                title: "Cobertura Sky View",
+                location: "Leblon, Rio de Janeiro",
+                price: "R$ 22.000.000",
+                area: "420m²",
+                rooms: "4 Suítes",
+                baths: "6 Banheiros",
+                garage: "4 Vagas",
+                status: "Venda",
+                description: "Vista definitiva para o mar do Leblon. Cobertura linear com terraço privativo, piscina de borda infinita e projeto assinado por arquiteto renomado.",
+                features: ["Vista Mar", "Piscina Privativa", "Portaria 24h", "Automação", "Cozinha Industrial"],
+                images: [
+                    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600607687940-4e524cb35a5a?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600566753053-7c549bb4b24c?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=70"
+                ]
+            },
+            {
+                id: 3,
+                title: "Mansão das Palmeiras",
+                location: "Alphaville, Barueri",
+                price: "R$ 9.800.000",
+                area: "850m²",
+                rooms: "6 Suítes",
+                baths: "8 Banheiros",
+                garage: "8 Vagas",
+                status: "Lançamento",
+                description: "O equilíbrio perfeito entre o clássico e o contemporâneo. Amplo jardim com paisagismo exuberante e área de lazer completa para toda a família.",
+                features: ["Quadra de Tênis", "Sauna", "Espaço Fitness", "Pomar", "Dependência Empregados"],
+                images: [
+                    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1613977257592-4871e5fcd7c4?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=70"
+                ]
+            },
+            {
+                id: 4,
+                title: "Apartamento Garden",
+                location: "Vila Nova Conceição, SP",
+                price: "R$ 7.200.000",
+                area: "310m²",
+                rooms: "3 Suítes",
+                baths: "5 Banheiros",
+                garage: "3 Vagas",
+                status: "Venda",
+                description: "Sinta-se em uma casa com a segurança de um apartamento. Amplo terraço com jardim privativo e ofurô, a poucos passos do Parque Ibirapuera.",
+                features: ["Ofurô", "Churrasqueira", "Piso Aquecido", "Lareira", "Segurança 24h"],
+                images: [
+                    "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=70"
+                ]
+            },
+            {
+                id: 5,
+                title: "Villa Contemporânea",
+                location: "Trancoso, Bahia",
+                price: "R$ 11.500.000",
+                area: "500m²",
+                rooms: "5 Suítes",
+                baths: "6 Banheiros",
+                garage: "4 Vagas",
+                status: "Exclusivo",
+                description: "O refúgio perfeito no paraíso. Casa de veraneio com design rústico-chique, integrada à mata nativa e a poucos metros do Quadrado.",
+                features: ["Deck de Madeira", "Piscina Natural", "Redário", "Cozinha Aberta", "Suíte Master"],
+                images: [
+                    "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1449156001437-3a1621dfbe2b?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1464146072230-91cabc968266?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1472224371017-08207f84aaae?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1430285561322-7808604715df?auto=format&fit=crop&w=800&q=70"
+                ]
+            },
+            {
+                id: 6,
+                title: "Loft Industrial Lux",
+                location: "Vila Madalena, SP",
+                price: "R$ 4.900.000",
+                area: "220m²",
+                rooms: "2 Suítes",
+                baths: "3 Banheiros",
+                garage: "2 Vagas",
+                status: "Venda",
+                description: "Para quem busca estilo e modernidade. Loft com pé-direito triplo, tijolos aparentes e uma vista incrível para o pôr do sol da cidade.",
+                features: ["Mezanino", "Estúdio", "Rooftop", "Carregador Elétrico", "Concierge"],
+                images: [
+                    "https://images.unsplash.com/photo-1536376074432-a228d71446a9?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1505691938895-1758d7eaa511?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1527359443443-84a48abc7df0?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=70",
+                    "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=70"
+                ]
+            }
+        ];
+
+        // RENDERIZAÇÃO DOS CARDS
+        const grid = document.getElementById('property-grid');
+        properties.forEach((p, index) => {
+            grid.innerHTML += `
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 reveal" style="transition-delay: ${index * 0.1}s">
+                    <div class="relative overflow-hidden h-64">
+                        <img loading="lazy" src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <span class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">${p.status}</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-secondary font-bold text-xs mb-1 uppercase tracking-tighter">${p.location}</p>
+                        <h3 class="text-xl font-display font-bold text-primary mb-4">${p.title}</h3>
+                        <div class="flex justify-between text-gray-500 text-xs mb-6 border-y py-3">
+                            <span><i class="fa-solid fa-bed mr-1"></i> ${p.rooms.split(' ')[0]}</span>
+                            <span><i class="fa-solid fa-car mr-1"></i> ${p.garage.split(' ')[0]}</span>
+                            <span><i class="fa-solid fa-ruler mr-1"></i> ${p.area}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-primary">${p.price}</span>
+                            <button onclick="openModal(${p.id})" class="text-secondary font-bold text-sm hover:underline">VER DETALHES</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // LÓGICA DA GALERIA E MODAL
+        let currentProperty = null;
+        let currentPhotoIndex = 0;
+
+        function openModal(id) {
+            currentProperty = properties.find(p => p.id === id);
+            currentPhotoIndex = 0;
+            
+            const modal = document.getElementById('propertyModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <span class="text-secondary font-bold text-xs uppercase tracking-widest">${currentProperty.location}</span>
+                <h2 class="text-3xl font-display font-bold text-primary mt-2 mb-4">${currentProperty.title}</h2>
+                <p class="text-2xl font-bold text-primary mb-6">${currentProperty.price}</p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-light p-3 rounded-xl flex items-center">
+                        <i class="fa-solid fa-ruler-combined text-secondary mr-3"></i>
+                        <div><p class="text-[10px] text-gray-400 uppercase">Área Útil</p><p class="font-bold text-sm">${currentProperty.area}</p></div>
+                    </div>
+                    <div class="bg-light p-3 rounded-xl flex items-center">
+                        <i class="fa-solid fa-bed text-secondary mr-3"></i>
+                        <div><p class="text-[10px] text-gray-400 uppercase">Dormitórios</p><p class="font-bold text-sm">${currentProperty.rooms}</p></div>
+                    </div>
+                    <div class="bg-light p-3 rounded-xl flex items-center">
+                        <i class="fa-solid fa-bath text-secondary mr-3"></i>
+                        <div><p class="text-[10px] text-gray-400 uppercase">Banheiros</p><p class="font-bold text-sm">${currentProperty.baths}</p></div>
+                    </div>
+                    <div class="bg-light p-3 rounded-xl flex items-center">
+                        <i class="fa-solid fa-car text-secondary mr-3"></i>
+                        <div><p class="text-[10px] text-gray-400 uppercase">Vagas</p><p class="font-bold text-sm">${currentProperty.garage}</p></div>
+                    </div>
+                </div>
+
+                <h4 class="font-bold text-primary mb-3">Sobre o Imóvel</h4>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">${currentProperty.description}</p>
+
+                <h4 class="font-bold text-primary mb-3">Diferenciais</h4>
+                <div class="flex flex-wrap gap-2 mb-8">
+                    ${currentProperty.features.map(f => `<span class="bg-secondary/10 text-secondary text-[10px] font-bold px-3 py-1 rounded-full">${f}</span>`).join('')}
+                </div>
+
+                <a href="https://wa.me/5511999999999?text=Olá! Gostaria de mais informações sobre o imóvel: ${currentProperty.title}" class="block w-full bg-primary text-white text-center font-bold py-4 rounded-xl hover:bg-secondary transition-all shadow-lg">
+                    TENHO INTERESSE
+                </a>
+            `;
+
+            updateGallery();
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                document.body.classList.add('modal-open');
+            }, 10);
+        }
+
+        function updateGallery() {
+            const mainImg = document.getElementById('modalMainImage');
+            const thumbContainer = document.getElementById('thumbContainer');
+            const counter = document.getElementById('photoCounter');
+            
+            mainImg.style.opacity = '0';
+            
+            setTimeout(() => {
+                mainImg.src = currentProperty.images[currentPhotoIndex];
+                mainImg.style.opacity = '1';
+            }, 200);
+
+            counter.innerText = `${currentPhotoIndex + 1} / ${currentProperty.images.length}`;
+
+            thumbContainer.innerHTML = currentProperty.images.map((img, idx) => `
+                <img src="${img}" onclick="setPhoto(${idx})" class="w-16 h-12 object-cover rounded-md cursor-pointer opacity-50 hover:opacity-100 transition-all ${idx === currentPhotoIndex ? 'thumb-active' : ''}">
+            `).join('');
+        }
+
+        function setPhoto(idx) {
+            currentPhotoIndex = idx;
+            updateGallery();
+        }
+
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % currentProperty.images.length;
+            updateGallery();
+        }
+
+        function prevPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + currentProperty.images.length) % currentProperty.images.length;
+            updateGallery();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('propertyModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('modal-open');
+            }, 300);
+        }
+
+        // INTERSECTION OBSERVER PARA REVEAL
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // NAVBAR SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // MOBILE MENU TOGGLE
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('translate-x-full');
+        }
+
+        // SUPORTE A SWIPE NO MOBILE PARA GALERIA
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const modalGallery = document.querySelector('.md\\:w-3\\/5');
+
+        modalGallery.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX);
+        modalGallery.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextPhoto();
+            if (touchEndX - touchStartX > 50) prevPhoto();
+        });
+    </script>
+</body>
+</html>
